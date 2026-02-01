@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gabana Café - Chiapas</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c59f59",
+                        "secondary": "#E5D2A0",
+                        "background-dark": "#0A0A0A",
+                    },
+                    fontFamily: {
+                        "sans": ["Montserrat", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8f7f6] dark:bg-background-dark text-secondary font-sans overflow-x-hidden antialiased">
+
+    <nav class="fixed top-0 w-full z-50 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[#35322c]/50">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between relative">
+            
+            <a href="#" class="flex items-center gap-3 group cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/418434757_771581044988535_7240153990213685943_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGfUtK0xoSxEKlCDbAQ0zxslaII_xGTWGGVogj_EZNYYYywiA1koKY4JHjfT5NS5Rk8CoHjSsimpM-0ut-3Q-eA&_nc_ohc=cnr-zuapR9cQ7kNvwHymkhx&_nc_oc=AdnWRtP0uIKiBZY0kbXY7UiUZ4kRjwbqNyHvInh7Z1lUh-cxRYGi7QH4VBLiC0W8Bsd3bMz4WAfFeOVthQtT42IW&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=TXGpWWR-veXY2_ZbWsPieg&oh=00_AfnnJnF-FGYohLL_itXrBh4aZ_VctnNQgwqK6TVbmDzKDg&oe=694DF7A3" 
+                     alt="logo gabana" 
+                     class="h-14 w-auto object-contain rounded-full shadow-sm border border-primary/20 logo transition-transform duration-300 group-hover:scale-105">
+                <h2 class="text-white font-serif text-2xl font-bold tracking-wider group-hover:text-primary transition-colors">Gabana Café</h2>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-widest">
+                <a class="text-secondary/80 hover:text-primary transition-colors cursor-pointer p-2" href="#nosotros">Nosotros</a>
+                <a class="text-secondary/80 hover:text-primary transition-colors cursor-pointer p-2" href="#galeria">Galería</a>
+                <a class="text-secondary/80 hover:text-primary transition-colors cursor-pointer p-2" href="#eventos">Eventos</a>
+                <a class="text-secondary/80 hover:text-primary transition-colors cursor-pointer p-2" href="#contacto">Contacto</a>
+            </div>
+
+            <a href="#contacto" class="hidden md:flex bg-primary hover:bg-white text-[#161512] hover:text-black font-bold py-2 px-6 rounded-sm uppercase text-xs tracking-widest transition-all shadow-md">
+                Visítanos
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-primary transition-colors focus:outline-none p-2 z-50">
+                <span class="material-symbols-outlined text-4xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <div id="mobile-menu-drawer" class="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-[#161512] border-l border-primary/30 shadow-2xl z-[101] transform translate-x-full transition-transform duration-500 ease-out flex flex-col justify-center items-center gap-8">
+        
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-white/50 hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-4xl">close</span>
+        </button>
+
+        <nav class="flex flex-col items-center gap-8 w-full px-8">
+            <div class="w-12 h-[1px] bg-primary/50 mb-4"></div>
+            
+            <a class="mobile-link text-white hover:text-primary text-2xl font-serif tracking-wider transition-colors" href="#nosotros">Nosotros</a>
+            <a class="mobile-link text-white hover:text-primary text-2xl font-serif tracking-wider transition-colors" href="#galeria">Galería</a>
+            <a class="mobile-link text-white hover:text-primary text-2xl font-serif tracking-wider transition-colors" href="#eventos">Eventos</a>
+            <a class="mobile-link text-white hover:text-primary text-2xl font-serif tracking-wider transition-colors" href="#contacto">Contacto</a>
+            
+            <div class="w-12 h-[1px] bg-primary/50 mt-4 mb-4"></div>
+
+            <a href="menu.pdf" target="_blank" class="mobile-link bg-primary text-black font-bold py-4 px-10 rounded-sm uppercase tracking-[0.2em] text-sm hover:bg-white transition-all shadow-[0_0_20px_rgba(197,159,89,0.3)] w-full text-center">
+                MENÚ
+            </a>
+        </nav>
+    </div>
+
+    <header class="relative h-screen min-h-[600px] w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974&auto=format&fit=crop" 
+                 alt="Fondo Café" 
+                 class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#0A0A0A]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center gap-8 fade-in-section">
+            <span class="text-primary font-medium tracking-[0.2em] uppercase text-sm border-b border-primary pb-2 mb-2">Desde 2018 · Tuxtla Gutiérrez</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-medium text-white leading-tight">
+                El arte de la <span class="italic text-primary">panadería</span> <br/>artesanal
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-6 mt-8">
+                <a href="menu.pdf" target="_blank" class="relative z-20 bg-primary text-[#0A0A0A] font-bold py-4 px-10 rounded-sm uppercase text-sm tracking-widest hover:bg-white transition-all shadow-lg text-center cursor-pointer">
+                    Ver Menú
+                </a>
+                
+                <a href="#eventos" class="relative z-20 bg-transparent border border-white/30 text-white font-bold py-4 px-10 rounded-sm uppercase text-sm tracking-widest hover:border-primary hover:text-primary transition-all backdrop-blur-sm text-center cursor-pointer">
+                    Cotizar Evento
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 bg-[#0A0A0A]" id="nosotros">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-section">
+                    <span class="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Nuestra Esencia</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-white mb-6">Pasión por el detalle</h2>
+                    <div class="w-24 h-[2px] bg-primary mb-8"></div>
+                    <p class="text-secondary/80 text-lg leading-relaxed mb-6 font-light">
+                        Gabana Café nació con la misión de redefinir la experiencia del café en Chiapas. Creamos momentos únicos con granos seleccionados y horneado diario.
+                    </p>
+                </div>
+                <div class="relative h-[500px] w-full rounded-lg overflow-hidden border border-white/10 group fade-in-section delay-200">
+                    <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/547510675_1205359811610654_6854526623468406060_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEChQLy2_XOu3UdIIfSMIT-6_TxE56WRBPr9PETnpZEE_MoGWQTjtJSIb36JA4pUGqbuxYJjvTY5scJTK7X5Zcj&_nc_ohc=DULDTdB_SFQQ7kNvwG5AaUe&_nc_oc=AdnImboK2M2vGl3pjIeit4NkeqcGaxCPZLgMxaZleaUt8fwducfHP6eTkLTrMz6ZrcTUkjoTvuQSPyE0KGylTnht&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=tMYg327hCwRa_20Koipn3A&oh=00_Afn72cexOo8ithWtzxVX2qpUBXMKdj8w7YlUvAdh_68zpw&oe=694E10B3" 
+                         alt="Interior Cafetería" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#0f0e0c]" id="galeria">
+        <div class="max-w-7xl mx-auto px-6 mb-12 text-center fade-in-section">
+            <span class="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-2 block">Visual</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-white">Nuestra Galería</h2>
+        </div>
+        
+        <div class="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-2 px-2 fade-in-section">
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/559530358_1224646969681938_2592651371635225098_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHYQD9jTx3S6hXhgPfH0satxT9GYMp3yFjFP0ZgynfIWHWyWIpLAjO3-78ohV2ct08EGfcS16agUB4_QDM9EMjN&_nc_ohc=XCZEXDwKujkQ7kNvwEWymHH&_nc_oc=Adls9tjqR4udhauXsOPtOMDssbd2KiACBOMqb7Lvcc6eJO72ADAnXcM0Tagx3se3a9g9qxl-nt0K9kJ2TEfpmOkR&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=n-i4AnkwxFO7aAEdNHXNQA&oh=00_AfmLgzCGn_5ZBukNXsHMeXKHoEI7IZguE0t9DffciBBLZQ&oe=694DF855" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Ambiente">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/549175561_1206788554801113_1374980748166261310_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFb3W6mF9TSt7U1vFlN3Cc09xV_mNKuA4H3FX-Y0q4DgYNvtLBhgJvjnEKtk9g3YoG0vfqdAaPQ1vj3Y_lYO0C1&_nc_ohc=IHPlxT0aHG0Q7kNvwEU6jbE&_nc_oc=Adk2BAR9_zP-G36WZj3XJ6n5oSOp09AQSprsiP0HvV0IYikKWpAqFWZQBjxmc6IgHxMIO6-X76x_z8Vkf8je2TpV&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=fTWQtxaLlT9ES_39Ox55BA&oh=00_AfkR8jwA9BzEq0AV-26UPXI0rtgDgxk-DQnekUCjXFbEXQ&oe=694E190F" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Café">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/484800508_1063331605813476_2258965893911773194_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeE9BHLvW08HpM5T2UNXPA8mOylEs2889Ag7KUSzbzz0CDsBwucIvVqmYYJqfBWyBenz5-NR4QhulsrSGasj1HWt&_nc_ohc=UoWe_OW9zQcQ7kNvwFfDUrU&_nc_oc=AdkFhfCJppy84cW54bm_5hDCXxutL_v521N7Xd-cBcPjitqIaqc3uvQzHpbm8QmSIJQ0CcRxr7S4EDpPS8QtfXOI&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=O5QkQQh32Td2kdqBtTCGkg&oh=00_Afl2QBcwTzK_y_W8jS-P0V3kwODer82bvMzxRQWtQezPPQ&oe=694E20C7" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Pan">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/487291426_1074436858036284_8235444222811579779_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEC8pu4gSYtmzNoFI8OJ8sgot4scULVQh-i3ixxQtVCH_JoLaru26mBvmrIwEpWSu8G5DrNcFDukeBOVIZuBr0V&_nc_ohc=siDKU2YkhsgQ7kNvwEljLPg&_nc_oc=AdnzHK9MMtDlmalroKzEkKQcBcYbtxzmFoRmUddETYm7Cbd5hpXxJ9rEMP09iDAs8XInvEQvE7xTWDIstYQZEMd8&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=0BKbhoqTYNYlx-10yuvaug&oh=00_AflvwexZHFVmi5S4s5viGfFF1eW_uBY7a2BIBp_-F9CvzA&oe=694DFDAC" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Bebidas">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/485361346_1064130289066941_532321655990028119_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEu5wTJAvTWCCkdgPseMYmoceZSoxZbrY5x5lKjFlutjo_--Kf2XBOPMKzgiq9FXF90ZRjzg3kdnRsZbvLYEL_S&_nc_ohc=FY05c-fOsVsQ7kNvwH4DqKk&_nc_oc=AdlA7wvkcoH8CVvzdW-hAN6DK__vSh_pjnHiVE2NEuuPsVJncv3DPFr1UFS87KXAKFA7kbcO96C7uongjSYHjIg6&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=tJUoiUwvNXEvap-Q84A7TQ&oh=00_AfkJLfPQcxa_y1rcUMSXMTt7rnAipqahMejMQqx5Tdt0tQ&oe=694E0709" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Eventos">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/488020834_1072723051540998_7274342795856535655_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEHsf8436yQn4fWiZZIgUAZJigVvewYFMAmKBW97BgUwJSWZgF8w7J6g9gAsW2AFLbOh8w3zq3Buxxba2ATYRSe&_nc_ohc=QBlmTHxfK7AQ7kNvwEiR7Ga&_nc_oc=Adne1_89mG7QZUXqeSHirdJN6hOH8LFyOBBgqfcfN8Kouq7h5RdpibXaIhSCmPLmbAaLj6Z0bzJNmbuXyCKGlppg&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=xClJ7ORZyQ-hY6d1Q9luRA&oh=00_AflEDBsfRl8z6-1h03H4IjY7cy1l7Z2_uRKL3CAbZDCh-g&oe=694E1C5C" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Comida">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/485732190_1066461682167135_6793940186103374061_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFqJwA3zrUIY5f_TD7bvOJGHPW9WM7dJIIc9b1Yzt0kgji5aUMzFCo5irBysrIif52zzn8S2KKJC09kKYSqQwzX&_nc_ohc=OSrscmLQOgQQ7kNvwHh8rfD&_nc_oc=Adk8ae2iyfm2EglHsFuO7HnHnLOVbSGOkQyLnOuAakWY55_bBtF9v-mGk8xurI30JDOXH9RDEJucUtvieiDfMaFC&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=0X0rejYdLvBDRujb71fIzw&oh=00_Afnm8LPvwJb5jAwwHX_wF6CfA5pEdZoEleKjYlxweWf4oQ&oe=694DFE45" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Latte">
+            </div>
+            <div class="group relative aspect-square overflow-hidden cursor-pointer">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/485736886_1066286812184622_1923160278403038612_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeG3jNSZoefGmGiHVEQBQE42ioejRHj4OYmKh6NEePg5idCCmro1YCPxA8k6ze0gYrbMRgAAWpdBLtywNO9zsRjo&_nc_ohc=H_-MGP2xs7gQ7kNvwH4mzDB&_nc_oc=AdkzpxW5rRRlUgFywlrFeUWRiWAMMSCnS8OPVpwvEDpwj468YOYgOae9VUovukJ4P-jg4twchMYG75brIV-WSqLj&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=cZherGuWGKr5_bxsNd3AOQ&oh=00_AfkojypZnDx-5QBiwd8-dIPVSNceStUsGWECzNZM-ufYAA&oe=694E2623" class="gallery-img w-full h-full object-cover pointer-events-none" alt="Mesa">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#0A0A0A] border-t border-white/5" id="eventos">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative h-[450px] rounded-lg overflow-hidden fade-in-section">
+                <img src="https://scontent.ftgz2-1.fna.fbcdn.net/v/t39.30808-6/588489431_1264325755714059_7824335261784536066_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHH-SKpv2Mg8Oc6QrBhkzv9uZ6Rt0NV0OG5npG3Q1XQ4dWg-oF_E7sos8Qc6GCvj9Pw_CkqS6blbzpuysduk4fC&_nc_ohc=MV0_07qNiEcQ7kNvwHWzpDF&_nc_oc=Adlalm0nAJ8cbId4aRxUF0K32mryf4i_kIYLTNDk8ZIhrCdNY6bdBQo79sPmG5eLKbBHuoUYCaP9kI24zvZPX-lB&_nc_zt=23&_nc_ht=scontent.ftgz2-1.fna&_nc_gid=9MKxX787Pzm_UUkZcV3n7w&oh=00_AfkkgyJhX8Ul080cOfVuFVvyEQrserSL3YCIVS2XS0AwVw&oe=694E0E5C" 
+                     class="w-full h-full object-cover opacity-90 transition-opacity duration-500 pointer-events-none" 
+                     alt="Eventos Gabana">
+            </div>
+
+            <div class="fade-in-section delay-200">
+                <span class="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Celebraciones</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-white mb-6">Tu evento especial</h2>
+                <p class="text-secondary/80 text-lg leading-relaxed mb-8 font-light">
+                    Celebra tus momentos importantes con nosotros. Cumpleaños, reuniones empresariales o cenas románticas.
+                </p>
+                <div class="bg-[#161512] p-6 rounded border border-white/10 mb-8 relative z-20">
+                    <h4 class="text-white font-serif text-xl mb-2">Cotizaciones Personalizadas</h4>
+                    <p class="text-secondary/60 text-sm mb-4">Contáctanos directamente para verificar disponibilidad y paquetes.</p>
+                    
+                    <a href="https://api.whatsapp.com/send?phone=529611905977&text=Hola,%20me%20gustaría%20cotizar%20un%20evento%20en%20Gabana%20Café" 
+                       target="_blank"
+                       class="inline-flex items-center gap-2 bg-primary text-black font-bold py-3 px-8 rounded-sm uppercase text-xs tracking-widest hover:bg-white transition-colors cursor-pointer">
+                        Cotiza aquí
+                        <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#0f0e0c]" id="contacto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl md:text-5xl font-serif text-white mb-4">Visítanos</h2>
+                <div class="w-24 h-[1px] bg-primary mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16 fade-in-section delay-100">
+                
+                <div class="bg-[#0A0A0A] p-8 rounded border border-white/5 text-center group hover:border-primary/30 transition-colors">
+                    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-4">Horario</h3>
+                    <p class="text-primary text-lg font-bold mt-1">Lun - Dom: 8:00 AM - 11:00 PM</p>
+                </div>
+
+                <div class="bg-[#0A0A0A] p-8 rounded border border-white/5 text-center group hover:border-primary/30 transition-colors">
+                    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+                        <span class="material-symbols-outlined">location_on</span>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-4">Ubicación</h3>
+                    <p class="text-secondary/80 leading-relaxed">Plaza Subalsa<br>Tuxtla Gutiérrez, Chiapas</p>
+                </div>
+
+                <div class="bg-[#0A0A0A] p-8 rounded border border-white/5 text-center group hover:border-primary/30 transition-colors">
+                    <div class="bg-primary/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
+                        <span class="material-symbols-outlined">call</span>
+                    </div>
+                    <h3 class="text-white font-serif text-xl mb-4">Contacto</h3>
+                    <a href="tel:9611905977" class="text-xl text-white hover:text-primary transition-colors font-bold block cursor-pointer">
+                        961.190.5977
+                    </a>
+                    <a href="mailto:gabanacafe1@gmail.com" class="text-sm text-secondary/80 hover:text-primary transition-colors mt-2 block cursor-pointer break-all">
+                        gabanacafe1@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full h-[400px] rounded-lg overflow-hidden border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 fade-in-section delay-200">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d477.55655917022193!2d-93.1316676!3d16.7541495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ecd92513842531%3A0x1751cdc0f64bfa35!2sGabana%20Caf%C3%A9!5e0!3m2!1ses-419!2smx!4v1766275710609!5m2!1ses-419!2smx" 
+                        width="100%" height="100%" style="border:0;" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <h2 class="text-3xl font-serif text-white text-center">Gabana Café</h2>
+            
+            <div class="flex gap-6 mt-6 mb-8">
+                <a href="https://www.facebook.com/gabanacafetgz/?locale=es_LA" target="_blank" class="w-10 h-10 rounded-full bg-[#161512] border border-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all duration-300 group cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                
+                <a href="https://www.instagram.com/gabanacafetgz?igsh=MTg1OTc5eGNmbnprYg%3D%3D" target="_blank" class="w-10 h-10 rounded-full bg-[#161512] border border-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all duration-300 group cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@gabanacafe" target="_blank" class="w-10 h-10 rounded-full bg-[#161512] border border-white/10 flex items-center justify-center text-white hover:bg-primary hover:text-black transition-all duration-300 group cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.84-2.9 6.24-1.72 1.36-4.04 1.86-6.17 1.31-2.04-.54-3.79-2-4.53-3.96-.73-1.94-.37-4.12.98-5.71 1.35-1.58 3.51-2.39 5.56-2.09.07.01.14.03.21.05v4.03c-.23-.03-.47-.04-.71-.02-1.07.13-1.92 1.15-1.87 2.22.05 1.09 1 1.98 2.07 1.94 1.14-.04 2.04-.98 2.01-2.12v-6.62c0-2.9-.03-5.8-.02-8.7z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <a href="aviso-privacidad.html" target="_blank" class="text-xs text-secondary/60 hover:text-primary transition-colors underline">Aviso de Privacidad</a>
+                <p class="text-xs text-secondary/40 font-light">© 2025 Gabana Café. Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-[9999] flex items-center gap-3 whatsapp-container">
+        <div class="bg-white text-gray-800 px-4 py-2 rounded shadow-lg text-sm font-medium hidden sm:block pointer-events-none">
+            ¡Reserva aquí!
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=529611905977&text=Hola,%20quisiera%20reservar%20una%20mesa" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="bg-[#25D366] w-16 h-16 rounded-full flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.5)] hover:scale-110 transition-transform duration-300 hover:bg-white hover:text-[#25D366] text-white cursor-pointer relative z-[100]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 fill-current pointer-events-none" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.481 0 1.461 1.063 2.875 1.211 3.074.149.198 2.095 3.2 5.076 4.487 2.082.899 2.899.899 3.96.842 1.166-.063 2.569-1.05 2.93-2.064.361-1.014.361-1.884.253-2.064z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
